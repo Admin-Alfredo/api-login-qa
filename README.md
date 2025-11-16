@@ -1,119 +1,68 @@
-# Node.js Supabase CRUD API
+# Node.js API com Supabase
 
-A simple REST API built with Node.js and Express that connects to Supabase and performs basic CRUD operations on users.
+API em Node.js integrada ao Supabase, com suporte a CORS e documentação Swagger.
 
-## Features
+## Pré-requisitos
 
-- Create, read, update, and delete users
-- Search for users by name
-- Get user by email
-- Error handling and proper status codes
-- Environment variable configuration
-- Swagger API documentation
+Antes de iniciar, você precisa ter instalado em sua máquina:
 
-## Tech Stack
+- [Node.js](https://nodejs.org/) (versão 18 ou superior recomendada)
+- [npm](https://www.npmjs.com/) ou [yarn](https://yarnpkg.com/)
+- Conta no [Supabase](https://supabase.com/) e um projeto criado
 
-- Node.js
-- Express.js
-- Supabase (PostgreSQL database)
-- dotenv (for environment variables)
-- CORS support
-- Swagger (API documentation)
+## Instalação
 
-## Project Structure
-
-```text
-nodejs-supabase
-├── .env                   # Environment variables
-├── .example.env           # Example environment variables template
-├── .gitignore             # Git ignore file
-├── index.js               # Main application entry point
-├── package.json           # Project dependencies and scripts
-├── README.md              # Project documentation
-├── config/
-│   ├── supabaseClient.js  # Supabase client configuration
-│   └── swagger.js         # Swagger configuration
-├── controllers/
-│   └── userController.js  # User controller functions
-├── routes/
-│   └── userRoutes.js      # API route definitions with Swagger docs
-└── services/
-    └── userService.js     # Business logic for user operations
-```
-
-## Installation
-
-1. Clone the repository:
-
-    ```bash
-    git clone https://github.com/manthanank/nodejs-supabase.git
-    cd nodejs-supabase
-    ```
-
-2. Install dependencies:
-
-    ```bash
-    npm install
-    ```
-
-3. Create a `.env` file based on the `.example.env` template and fill in your Supabase credentials:
-
-    ```text
-    SUPABASE_URL=https://your-project-url.supabase.co
-    SUPABASE_KEY=your-anon-or-service-role-key
-    PORT=5000
-    ```
-
-## Running the Application
-
-Start the development server:
+1. Clone o repositório:
 
 ```bash
-npm run dev
-```
+git clone <URL_DO_REPOSITORIO>
+cd nodejs-supabase
+Instale as dependências:
 
-For production:
+bash
+Copiar código
+npm install
+ou, se usar yarn:
 
-```bash
+bash
+Copiar código
+yarn install
+Configuração
+Crie um arquivo .env na raiz do projeto:
+
+env
+Copiar código
+SUPABASE_URL=<sua-url-do-supabase>
+SUPABASE_KEY=<sua-chave-anon-ou-service-role>
+PORT=3000
+Ajuste o arquivo index.js para usar as variáveis do .env e inicializar o Supabase.
+
+Scripts úteis
+Executar em modo produção:
+
+bash
+Copiar código
 npm start
-```
+Executar em modo desenvolvimento com reload automático:
 
-The server will run at `http://localhost:5000` by default.
+bash
+Copiar código
+npm run dev
+Documentação da API
+A documentação Swagger estará disponível em:
 
-## API Endpoints
+bash
+Copiar código
+http://localhost:3000/api-docs
+Tecnologias
+Node.js
 
-### Users
+Express
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/users` | Create a new user |
-| GET | `/api/users` | Get all users |
-| GET | `/api/users/search?query=name` | Search users by name |
-| GET | `/api/users/:id` | Get user by ID |
-| GET | `/api/users/email/:email` | Get user by email |
-| PUT | `/api/users/:id` | Update user by ID |
-| DELETE | `/api/users/:id` | Delete user by ID |
+Supabase
 
-## Example Requests
+Swagger (documentação)
 
-### Create User
+CORS
 
-```bash
-curl -X POST http://localhost:5000/api/users \
-  -H "Content-Type: application/json" \
-  -d '{"name": "John Doe", "email": "john@example.com", "age": 30}'
-```
-
-### Search Users
-
-```bash
-curl -X GET http://localhost:5000/api/users/search?query=John
-```
-
-## License
-
-[MIT](LICENSE)
-
-## Author
-
-Manthan Ankolekar
+dotenv
